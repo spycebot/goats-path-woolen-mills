@@ -1,32 +1,177 @@
 {% extends 'base.html' %}
 
-{% block head %}
-
-{% endblock %}
+{% block title %}Goats Path Woollen Mills — Premium Irish Wool &amp; Donegal Tweed{% endblock %}
 
 {% block body %}
-<img src="{{ url_for('static', filename='images/IMG_20250202_173854_Hero_40x27.jpg') }}" id="hero" class="post-header" />
-<h2>Welcome!</h2>
-<p>We at Goats Path Woollen Mills are proud to provide skeins and cakes of the highest quality Donegal Tweed and Irish wools. </p>
-<h3>KNOLL brand Knitting Wool</h3>
 
-<img src="{{ url_for('static', filename='images/IMG_20250202_161322_HDR_KNOLL_brand_Knitting_Wool_40x30.jpg') }}" id="knoll-one" class="wool-image" />
-<p>On 08 February 2025, we were proud to offer over 8kg of really nice quality Knoll Brand Knitting wool on cones suitable for knitting machine use, hand knitting or loom weaving. Colours offered include navy blue, some beige, some baby blue, and one large cone of light pink. Amazing project potential here, and the yarn is so lovely and soft, not scratchy at all, so would be very well suited for a baby blanket or someone with sensitive skin.</p>
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-mill-green">
+    <div class="absolute inset-0">
+        <img src="{{ url_for('static', filename='images/IMG_20250202_173854_Hero_1024x681.jpg') }}"
+             alt="Goats Path Woollen Mills — Irish wool yarn"
+             class="w-full h-full object-cover opacity-40">
+        <div class="absolute inset-0 bg-gradient-to-r from-mill-green via-mill-green/80 to-transparent"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-24 md:py-36">
+        <div class="max-w-xl">
+            <p class="text-mill-gold font-semibold text-sm uppercase tracking-widest mb-3">Premium Irish Yarn</p>
+            <h1 class="font-display text-4xl md:text-5xl font-bold text-white leading-tight mb-5">
+                Finest Wools &amp;<br>Donegal Tweeds
+            </h1>
+            <p class="text-green-200 text-lg leading-relaxed mb-8">
+                Authentic Irish wools, Donegal Tweeds, and specialty yarns for knitters, weavers, and craft enthusiasts. Job lots and individual cones available.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="https://www.adverts.ie/for-sale/q_AdvoK8/" target="_blank" rel="noopener"
+                   class="bg-mill-amber hover:bg-yellow-600 text-white font-bold px-7 py-3 rounded-full shadow-lg transition-colors duration-200">
+                    Browse Current Listings &rarr;
+                </a>
+                <a href="/about"
+                   class="bg-transparent border-2 border-green-300 text-green-100 hover:bg-mill-forest font-semibold px-7 py-3 rounded-full transition-colors duration-200">
+                    Our Story
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 
-<h3>Dyneema Merino Wool</h3>
-<img src="{{ url_for('static', filename='images/IMG_20250202_131517_HDR_Dyneema_Merino_Wool_Cones_40x30.jpg') }}" id="dyneema-one" class="wool-image" />
-<p>February 2025 we offered five cones of gorgeous high-quality and hard to find Dyneema Merino wool in beautiful charcoal grey/black colour, suitable for use on a knitting machine or for hand knitting. Dyneema Merino is used in making tactical base layer garments for the military, as it is lightweight and warm and durable!</p>
+<!-- Value strip -->
+<section class="bg-mill-forest text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap justify-center gap-8 text-sm font-medium">
+        <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-mill-gold" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
+            100% Irish Wool
+        </div>
+        <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-mill-gold" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+            </svg>
+            Local Pickup Available
+        </div>
+        <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-mill-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+            Job Lots &amp; Single Cones
+        </div>
+        <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-mill-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            Enquiries Welcome
+        </div>
+    </div>
+</section>
 
-<h3>John Hanly Wool</h3>
-<!-- img src="{{ url_for('static', filename='images/IMG_20250202_131517_HDR_Dyneema_Merino_Wool_Cones_40x30') }}" id="knoll-one" class="wool-image"/ -->
-<p>In February 2025 we offered a unique and exciting opportunity to purchase some wool cones from John Hanley Woollen Mills. These very cones are the same as were used to weave the beautiful woollen blankets we see in gift shops across Ireland. We have 11+ kgs of woollen remnants available for private purchase as a job lot being sold for 20 euro per KG. We are happy to do a special deal to the discerning buyer who wishes to purchase the entire lot. Many of these are discontinued and rare shades and colours, and the photos don't do justice to their vibrancy in real life!</p>
-<p>These cones are imminently suitable for loom weaving, or for use on a knitting machine, or even for hand knitting or fine crochet work! 100% Irish Wool, ready for any and all of your projects. Imagine the possibilities. These would be particularly useful for a person thinking of starting up a market stall business. The economy has become so unstable and scary, it is reassuring to know you could still earn an income through taking your handiwork to market.</p>
-<h3>Dyneema Merino Wool</h3>
-<p>We were proud to hav offered five cones of gorgeous high-quality and hard to find Dyneema Merino wool in beautiful charcoal grey/black colour, suitable for use on a knitting machine or for hand knitting. Dyneema Merino is used in making tactical base layer garments for the military, as it is lightweight and warm and durable!</p>
-<h3>Shipping</h3>
-<p>Shipping is at buyer's expense, or local pickup can be arranged.</p>
-<h3>Offers</h3>
-<p>We have job lots of wool on offer, so please do check out our <a href="https://www.adverts.ie/for-sale/q_AdvoK8/">Adverts.ie</a> page!</p>
+<!-- Current Offerings -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="text-center mb-12">
+        <p class="text-mill-amber font-semibold text-sm uppercase tracking-widest mb-2">What We Offer</p>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-mill-green">Featured Yarns &amp; Wools</h2>
+        <p class="mt-3 text-stone-500 max-w-xl mx-auto">Hand-selected lots of premium yarn and wool, sourced directly from Irish mills and suppliers.</p>
+    </div>
 
-<img src="{{ url_for('static', filename='images/IMG_20250202_173908_Hero_40x30.jpg') }}" id="hero-two" class="wool-image"/>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- KNOLL brand -->
+        <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
+            <div class="overflow-hidden h-52">
+                <img src="{{ url_for('static', filename='images/IMG_20250202_161322_HDR_KNOLL_brand_Knitting_Wool_1024x771.jpg') }}"
+                     alt="KNOLL brand knitting wool on cones"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-6">
+                <span class="inline-block bg-green-100 text-mill-forest text-xs font-semibold px-3 py-1 rounded-full mb-3">Knitting Machine &amp; Hand Knitting</span>
+                <h3 class="font-display text-xl font-bold text-mill-green mb-2">KNOLL Brand Knitting Wool</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    High-quality KNOLL brand wool on cones — superb for knitting machine use, hand knitting, or loom weaving. Available in navy, beige, baby blue, and light pink. Luxuriously soft; ideal for baby blankets or sensitive skin.
+                </p>
+                <p class="mt-3 text-xs text-stone-400">8+ kg lots available &middot; Multiple colours</p>
+            </div>
+        </article>
+
+        <!-- Dyneema Merino -->
+        <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
+            <div class="overflow-hidden h-52">
+                <img src="{{ url_for('static', filename='images/IMG_20250202_131517_HDR_Dyneema_Merino_Wool_Cones_771x1024.jpg') }}"
+                     alt="Dyneema Merino wool cones in charcoal"
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-6">
+                <span class="inline-block bg-stone-100 text-stone-600 text-xs font-semibold px-3 py-1 rounded-full mb-3">Specialty / Performance Yarn</span>
+                <h3 class="font-display text-xl font-bold text-mill-green mb-2">Dyneema Merino Wool</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    Rare and hard-to-find Dyneema Merino wool in a striking charcoal grey/black. The same technical fibre used in military tactical base layers — lightweight, warm, and remarkably durable. Perfect on a knitting machine or by hand.
+                </p>
+                <p class="mt-3 text-xs text-stone-400">5-cone lots &middot; Charcoal/black</p>
+            </div>
+        </article>
+
+        <!-- John Hanly -->
+        <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
+            <div class="overflow-hidden h-52 bg-mill-cream flex items-center justify-center">
+                <img src="{{ url_for('static', filename='images/IMG_20250202_173908_Hero_1024x771.jpg') }}"
+                     alt="John Hanly woollen mill cones"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-6">
+                <span class="inline-block bg-amber-100 text-amber-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">Rare &amp; Discontinued</span>
+                <h3 class="font-display text-xl font-bold text-mill-green mb-2">John Hanly Woollen Mill Cones</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    The very cones used to weave those beautiful Irish blankets you see in gift shops. 11+ kg of pure Irish wool remnants including discontinued and rare shades — vivid colours that photos simply can't capture. Ideal for loom weaving, knitting machines, or fine crochet.
+                </p>
+                <p class="mt-3 text-xs text-stone-400">100% Irish Wool &middot; &euro;20/kg &middot; Job lot discount available</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="bg-gradient-to-r from-mill-green to-mill-forest text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
+        <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Ready to Start Your Project?</h2>
+        <p class="text-green-200 text-lg max-w-xl mx-auto mb-8">
+            Browse our current listings on Adverts.ie, or get in touch to discuss a custom job lot. Shipping available; local pickup welcomed.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="https://www.adverts.ie/for-sale/q_AdvoK8/" target="_blank" rel="noopener"
+               class="bg-mill-amber hover:bg-yellow-600 text-white font-bold px-8 py-4 rounded-full shadow-lg transition-colors duration-200 text-lg">
+                View All Listings &rarr;
+            </a>
+            <a href="/contact"
+               class="bg-transparent border-2 border-green-300 text-green-100 hover:bg-mill-sage font-semibold px-8 py-4 rounded-full transition-colors duration-200 text-lg">
+                Get in Touch
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About teaser -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+    <div>
+        <p class="text-mill-amber font-semibold text-sm uppercase tracking-widest mb-2">Our Story</p>
+        <h2 class="font-display text-3xl font-bold text-mill-green mb-4">Bringing Irish Mill Heritage to Craftspeople</h2>
+        <p class="text-stone-600 leading-relaxed mb-4">
+            Goats Path Woollen Mills sources premium wools directly from the finest Irish mills — including beloved institutions like John Hanly &amp; Co. — and makes them available to knitters, weavers, and hobbyists across Ireland and beyond.
+        </p>
+        <p class="text-stone-600 leading-relaxed mb-6">
+            Whether you're crafting a family heirloom, outfitting a market stall, or simply want the finest natural fibre to work with, we're here to help you find the perfect yarn.
+        </p>
+        <a href="/about" class="inline-flex items-center gap-2 text-mill-forest font-semibold hover:text-mill-amber transition-colors">
+            Read our full story
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+        </a>
+    </div>
+    <div class="rounded-2xl overflow-hidden shadow-xl">
+        <img src="{{ url_for('static', filename='images/IMG_20250202_173908_Hero_1024x771.jpg') }}"
+             alt="Wool cones at Goats Path Woollen Mills"
+             class="w-full h-72 object-cover">
+    </div>
+</section>
+
 {% endblock %}

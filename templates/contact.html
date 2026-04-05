@@ -1,17 +1,98 @@
 {% extends 'base.html' %}
 
-{% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='terzo.css') }}">
-<script src="{{ url_for('static', filename='terzo.js') }}"></script>
-
-{% endblock %}
+{% block title %}Contact Us — Goats Path Woollen Mills{% endblock %}
 
 {% block body %}
-<h2 class="exo-terzo">Contact Us</h2>
-<p>To reach <a href="http://www.terzotechnical.com" target="_blank">Terzo Technical &#11193;</a> 
-    please contact <a href="https://shannonware.com" target="_blank">Shannon Ware &#11193;</a>
-     at <a href=mailto:photius@shannonware.com?subject=Incoming%20Email%20from%20Goats%20Path%20Woollen%20Mills&body=Hello%20Goats%20Path%20Woollen%20Mills!%20 target="_blank">photius at shannon ware dot com &#11193;</a>.</p>
 
-     <button id="back_button" onclick="history.back()">&#9665; Back</button>
-    <button id="back_button"  onclick="history.forward()">Forward &#9655; </button>
+<!-- Page header -->
+<section class="bg-mill-green text-white py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-mill-gold font-semibold text-sm uppercase tracking-widest mb-2">Get In Touch</p>
+        <h1 class="font-display text-4xl md:text-5xl font-bold">Contact Us</h1>
+    </div>
+</section>
+
+<!-- Contact content -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12">
+
+    <div>
+        <h2 class="font-display text-2xl font-bold text-mill-green mb-4">We'd Love to Hear From You</h2>
+        <p class="text-stone-600 leading-relaxed mb-6">
+            Whether you have a question about a specific lot, want to arrange local pickup, or are interested in purchasing a job lot at a special price — please don't hesitate to reach out.
+        </p>
+
+        <div class="space-y-5">
+            <div class="flex items-start gap-4 bg-white rounded-xl shadow-sm p-5">
+                <div class="bg-mill-green/10 rounded-full p-3">
+                    <svg class="w-6 h-6 text-mill-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="font-semibold text-stone-700 mb-1">Email</p>
+                    <a href="mailto:photius@shannonware.com?subject=Enquiry%20from%20Goats%20Path%20Woollen%20Mills&body=Hello%2C%0A%0AI%27m%20interested%20in..."
+                       class="text-mill-forest hover:text-mill-amber transition-colors font-medium">
+                        photius@shannonware.com
+                    </a>
+                    <p class="text-stone-400 text-xs mt-1">We aim to reply within one business day.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-4 bg-white rounded-xl shadow-sm p-5">
+                <div class="bg-mill-green/10 rounded-full p-3">
+                    <svg class="w-6 h-6 text-mill-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="font-semibold text-stone-700 mb-1">Listings</p>
+                    <a href="https://www.adverts.ie/for-sale/q_AdvoK8/" target="_blank" rel="noopener"
+                       class="text-mill-forest hover:text-mill-amber transition-colors font-medium">
+                        Browse on Adverts.ie &rarr;
+                    </a>
+                    <p class="text-stone-400 text-xs mt-1">Current stock and pricing listed here.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-4 bg-white rounded-xl shadow-sm p-5">
+                <div class="bg-mill-green/10 rounded-full p-3">
+                    <svg class="w-6 h-6 text-mill-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="font-semibold text-stone-700 mb-1">Local Pickup</p>
+                    <p class="text-stone-600 text-sm">Available by arrangement. Contact us to organise a convenient time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right column: quick send button + info -->
+    <div class="flex flex-col justify-start gap-6">
+        <div class="bg-mill-forest text-white rounded-2xl p-8">
+            <h3 class="font-display text-xl font-bold mb-3">Send Us an Email</h3>
+            <p class="text-green-200 text-sm leading-relaxed mb-6">
+                Click below to open your email client with a pre-filled subject line. Tell us which wool you're interested in, your location, and how much you'd like — and we'll get back to you promptly.
+            </p>
+            <a href="mailto:photius@shannonware.com?subject=Enquiry%20from%20Goats%20Path%20Woollen%20Mills&body=Hello%2C%0A%0AI%27m%20interested%20in%20purchasing%20some%20of%20your%20wool.%0A%0AMy%20details%3A%0AName%3A%20%0ALocation%3A%20%0AWool%20of%20interest%3A%20%0AQuantity%3A%20%0A"
+               class="block w-full text-center bg-mill-amber hover:bg-yellow-600 text-white font-bold px-6 py-4 rounded-full shadow-lg transition-colors duration-200">
+                Open Email Client &rarr;
+            </a>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-6">
+            <h3 class="font-display text-lg font-bold text-mill-green mb-3">Site developed by</h3>
+            <p class="text-stone-500 text-sm leading-relaxed">
+                This website is developed and maintained by
+                <a href="https://shannonware.com" target="_blank" rel="noopener" class="text-mill-forest font-semibold hover:text-mill-amber transition-colors">Shannon Ware</a>
+                at
+                <a href="http://www.terzotechnical.com" target="_blank" rel="noopener" class="text-mill-forest font-semibold hover:text-mill-amber transition-colors">Terzo Technical</a>.
+            </p>
+        </div>
+    </div>
+
+</section>
+
 {% endblock %}

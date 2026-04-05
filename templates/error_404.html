@@ -1,15 +1,28 @@
 {% extends 'base.html' %}
 
-{% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='terzo.css') }}">
-<script src="{{ url_for('static', filename='terzo.js') }}"></script>
-
-{% endblock %}
+{% block title %}404 — Wool Not Found — Goats Path Woollen Mills{% endblock %}
 
 {% block body %}
-<h2>Error: 404 Wool Not Found</h2>
-<img src="{{ url_for('static', filename='images/wool-not-found-40x28.png') }}" id="wool-not-found" class="wool-image" />
-
-<!-- button id="back_button" onclick="history.back()">&#9665; Back</button>
-<button id="back_button" disabled>Forward &#9655; </button -->
+<section class="max-w-2xl mx-auto px-4 py-24 text-center">
+    <div class="mb-8">
+        <img src="{{ url_for('static', filename='images/wool-not-found.png') }}"
+             alt="Wool Not Found"
+             class="mx-auto w-64 rounded-xl shadow-lg">
+    </div>
+    <p class="text-mill-amber font-semibold text-sm uppercase tracking-widest mb-2">Error 404</p>
+    <h1 class="font-display text-4xl font-bold text-mill-green mb-4">Wool Not Found</h1>
+    <p class="text-stone-500 text-lg leading-relaxed mb-8">
+        Looks like this page has been unravelled. The lot you're looking for may have sold out or moved — but we always have new stock arriving.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+        <a href="/"
+           class="bg-mill-green hover:bg-mill-forest text-white font-bold px-7 py-3 rounded-full shadow transition-colors duration-200">
+            Back to Home
+        </a>
+        <a href="https://www.adverts.ie/for-sale/q_AdvoK8/" target="_blank" rel="noopener"
+           class="bg-mill-amber hover:bg-yellow-600 text-white font-bold px-7 py-3 rounded-full shadow transition-colors duration-200">
+            Browse Current Stock &rarr;
+        </a>
+    </div>
+</section>
 {% endblock %}

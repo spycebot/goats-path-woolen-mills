@@ -1,50 +1,99 @@
 {% extends 'base.html' %}
 
-{% block head %}
-
-{% endblock %}
+{% block title %}Our Story — Goats Path Woollen Mills{% endblock %}
 
 {% block body %}
-<h2 class="exo-terzo">Our Story</h2>
-<p>This project provides a basic framework that can be developed into any number of different applications. </p>
-<p>This project has been tailored to be run on the Heroku cloud platform.</p>
-<p>NB: This site is being run in <bold>Experimental Mode</bold> and may have an adverse effect on the space-time continuium.</bold></p>
 
+<!-- Page header -->
+<section class="bg-mill-green text-white py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-mill-gold font-semibold text-sm uppercase tracking-widest mb-2">About Us</p>
+        <h1 class="font-display text-4xl md:text-5xl font-bold">Our Story</h1>
+    </div>
+</section>
 
-<ul>
-    <li class="syne-mono-regular">Syne Mono Regular - A very respectable font from a very respectable family. 
-        Human beings started out to create accounting machine but ended up creating a Reckoning machine. 
-        Similarly god needed accounting machine but ended up by creating the Reckoning machine of human beings.</li>
+<!-- Main content -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-3 gap-12">
 
-    <li class="tillana-regular">Tillana Regular - A very respectable font from a very respectable family.
-        Come on let's turn it come on let's learn it come on let's get up on the stage.
-        I got a passion for some invention and I'm starting to enrage.
-        Come on let's win it come on let's earn it come on let's buy the entire town.
-        And while you're in it I need you to stay the night I need you to show me around.
-    </li>
+    <!-- Narrative -->
+    <div class="lg:col-span-2 prose prose-lg max-w-none">
+        <h2 class="font-display text-2xl font-bold text-mill-green mb-4">Where Irish Craft Meets Opportunity</h2>
+        <p class="text-stone-600 leading-relaxed mb-5">
+            Goats Path Woollen Mills began with a simple belief: the finest Irish wools should be accessible to the craftspeople who will appreciate them most. Ireland has a centuries-old tradition of exceptional wool production — from the rugged Donegal Tweeds woven in the north-west to the luxurious blanket wools of mills like John Hanly &amp; Co. in County Tipperary. Yet much of this heritage material goes unnoticed, locked away in mill surplus, discontinued colourways, and job lots.
+        </p>
+        <p class="text-stone-600 leading-relaxed mb-5">
+            We source directly from Irish mills and trusted suppliers to bring these exceptional yarns to knitters, weavers, loom artists, and hobbyists. Our stock changes regularly as we find new lots — from classic KNOLL brand knitting-machine wool in soft, practical shades, to hard-to-find Dyneema Merino blends used in military base-layer garments, to rare and discontinued colourways from the looms of John Hanly &amp; Co.
+        </p>
+        <p class="text-stone-600 leading-relaxed mb-5">
+            We believe that wool is not just a craft material — it is an investment. A cone of pure Irish wool can become a cherished blanket, a market-stall income stream, or the starting point for an entirely new creative endeavour. We are happy to discuss the possibilities with any buyer, whether you're purchasing a single cone or an entire job lot.
+        </p>
 
-    <li class="special-elite-regular">Special Elite Regular - A very respectable font from a very respectable family.
-        The priority for today and every day: 
-        Apply up and coming technology to current business problems. 
-        Additional priorities include: 
-        Seek consistent business returns.
-        All activity must be bound to procedure. All procedure must be bound to structure. Structure is more easily governed.
-    </li>
+        <h2 class="font-display text-2xl font-bold text-mill-green mb-4 mt-10">How We Work</h2>
+        <p class="text-stone-600 leading-relaxed mb-5">
+            Our current listings are posted on <a href="https://www.adverts.ie/for-sale/q_AdvoK8/" target="_blank" rel="noopener" class="text-mill-forest font-semibold hover:text-mill-amber transition-colors">Adverts.ie</a>, Ireland's leading classifieds platform. We update our stock as new lots become available, so it's worth checking back regularly.
+        </p>
+        <ul class="space-y-3 text-stone-600 mb-5">
+            <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-mill-amber mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span><strong>Local pickup</strong> is always available and welcomed — come see the wool in person.</span>
+            </li>
+            <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-mill-amber mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span><strong>Shipping</strong> is available at the buyer's expense.</span>
+            </li>
+            <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-mill-amber mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span><strong>Job lots</strong> attract special pricing — get in touch if you'd like to purchase an entire lot.</span>
+            </li>
+            <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-mill-amber mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span><strong>Enquiries are always welcome</strong> — contact us with any questions about suitability, quantity, or fibre content.</span>
+            </li>
+        </ul>
+    </div>
 
-    <li class="share-tech-mono-regular">Share Tech Mono Regular - A very respectable font from a very respectable family.
-        I grew up thinking that silicon Valley was a bad thing, but really it was that they were bad men in Silicon Valley.
-        I grew up thinking that being a lawyer was a bad thing, but really they were bad men in the legal profession. 
-        I grew up thinking that being a doctor was about thing, but really they were bad men in the medical Profession who were only in it for money. 
-    </li>
+    <!-- Sidebar -->
+    <aside class="space-y-8">
+        <div class="rounded-2xl overflow-hidden shadow-lg">
+            <img src="{{ url_for('static', filename='images/IMG_20250202_173854_Hero_1024x681.jpg') }}"
+                 alt="Goats Path Woollen Mills yarn"
+                 class="w-full object-cover h-56">
+        </div>
 
-    <li class="exo-terzo">Exo Terzo - A very respectable font from a very respectable family. 
-        If you think that those things are bad things then you like me probably grew up in America where all of those professions are dominated by people who are only interested in making money, 
-        and they're not interested in the profession as a calling or as a profession. 
-        Making a profit is not a bad thing it is your duty to the society that is endowed you.</li>
+        <div class="bg-white rounded-2xl shadow-md p-6">
+            <h3 class="font-display text-lg font-bold text-mill-green mb-4">Ready to Shop?</h3>
+            <p class="text-stone-500 text-sm mb-5">Browse our current listings and find the perfect wool for your next project.</p>
+            <a href="https://www.adverts.ie/for-sale/q_AdvoK8/" target="_blank" rel="noopener"
+               class="block w-full text-center bg-mill-amber hover:bg-yellow-600 text-white font-bold px-5 py-3 rounded-full shadow transition-colors duration-200">
+                View Listings &rarr;
+            </a>
+            <a href="/contact"
+               class="block w-full text-center mt-3 border-2 border-mill-forest text-mill-forest hover:bg-mill-forest hover:text-white font-semibold px-5 py-3 rounded-full transition-colors duration-200">
+                Contact Us
+            </a>
+        </div>
 
-</ul>
-<button id="back_button" onclick="history.back()">&#9665; Back</button>
-<button id="back_button"  onclick="history.forward()">Forward &#9655; </button>
+        <div class="bg-mill-forest text-white rounded-2xl p-6">
+            <h3 class="font-display text-lg font-bold mb-3">Suitable For</h3>
+            <ul class="text-sm space-y-2 text-green-200">
+                <li>&#9679; Hand knitting</li>
+                <li>&#9679; Knitting machines</li>
+                <li>&#9679; Loom weaving</li>
+                <li>&#9679; Fine crochet</li>
+                <li>&#9679; Market stall businesses</li>
+                <li>&#9679; Textile arts &amp; crafts</li>
+            </ul>
+        </div>
+    </aside>
+
+</section>
 
 {% endblock %}
-

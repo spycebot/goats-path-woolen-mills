@@ -1,33 +1,37 @@
 {% extends 'base.html' %}
 
-{% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='terzo.css') }}">
-<script src="{{ url_for('static', filename='terzo.js') }}"></script>
-
-{% endblock %}
+{% block title %}Terms of Use — Goats Path Woollen Mills{% endblock %}
 
 {% block body %}
-<h2>Terms of Use</h2>
-<p>This web site is provided as-is and without warranty. </p>
-<!-- h3>Advisory</h3>
-<p>This site is being run in <bold>Experimental Mode</bold> and may have an adverse effect on the space-time continuium.</bold></p>
-<h3>Disclaimer</h3 "Experimental mode is over" -->
-<p>To the extent permitted by law, we exclude all warranties, express, statutory, or impled.
-    We expressly disclaim the warranties or conditions of noninfringement, merchantability, and fitness for a particular purpose.
-</p>
+<section class="bg-mill-green text-white py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-mill-gold font-semibold text-sm uppercase tracking-widest mb-2">Legal</p>
+        <h1 class="font-display text-4xl font-bold">Terms of Use</h1>
+    </div>
+</section>
 
-<button id="back_button" onclick="history.back()">&#9665; Back</button>
-<button id="back_button"  onclick="history.forward()">Forward &#9655; </button>
-
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+    <div class="bg-white rounded-2xl shadow-md p-8 space-y-6 text-stone-600 leading-relaxed">
+        <div>
+            <h2 class="font-display text-xl font-bold text-mill-green mb-2">General</h2>
+            <p>This website is provided as-is and without warranty of any kind. By using this site you agree to these terms.</p>
+        </div>
+        <div>
+            <h2 class="font-display text-xl font-bold text-mill-green mb-2">Disclaimer of Warranties</h2>
+            <p>To the extent permitted by law, we exclude all warranties, express, statutory, or implied. We expressly disclaim the warranties or conditions of non-infringement, merchantability, and fitness for a particular purpose.</p>
+        </div>
+        <div>
+            <h2 class="font-display text-xl font-bold text-mill-green mb-2">Purchases</h2>
+            <p>All sales are conducted through third-party platforms (such as Adverts.ie) and are subject to the terms of those platforms. Shipping is at the buyer's expense unless otherwise agreed. All items are sold as described.</p>
+        </div>
+        <div>
+            <h2 class="font-display text-xl font-bold text-mill-green mb-2">Changes</h2>
+            <p>We reserve the right to update these terms at any time. Continued use of the site constitutes acceptance of any changes.</p>
+        </div>
+        <div>
+            <h2 class="font-display text-xl font-bold text-mill-green mb-2">Contact</h2>
+            <p>Questions about these terms? Please <a href="/contact" class="text-mill-forest hover:text-mill-amber font-medium transition-colors">contact us</a>.</p>
+        </div>
+    </div>
+</section>
 {% endblock %}
-
-###
-
-
-How to draft terms of use for your website:
-
-Identify the purpose and scope of the terms
-Determine the key provisions to include
-Structure the terms of use for readability and comprehension
-Review and update the terms regularly to ensure accuracy and relevance
-###

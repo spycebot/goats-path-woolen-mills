@@ -1,37 +1,145 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta name="HandheldFriendly" content="true" />
-    <meta name="MobileOptimized" content="320" />
-    <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, width=device-width, user-scalable=no" />
+    <meta charset="UTF-8">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-5714407334718985">
-    <!-- OK link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3pro.css" -->
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='logo.svg') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='terzo.css') }}">
+    <title>{% block title %}Goats Path Woollen Mills — Premium Irish Wool{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Playfair Display"', 'Georgia', 'serif'],
+              body: ['"Faustina"', 'Georgia', 'serif'],
+            },
+            colors: {
+              mill: {
+                green:  '#1a3d0f',
+                forest: '#2d5a1b',
+                sage:   '#4a7c3f',
+                cream:  '#f8f4ec',
+                amber:  '#b87333',
+                gold:   '#d4a017',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sigmar&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Chango&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sigmar&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Notable&display=swap" rel="stylesheet">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5714407334718985"
-     crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Faustina:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Alpine.js for mobile menu -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5714407334718985" crossorigin="anonymous"></script>
+
+    <style>
+      body { font-family: 'Faustina', Georgia, serif; }
+      h1, h2, h3, .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    </style>
+
     {% block head %}{% endblock %}
 </head>
-<body>
-    <a href="/"><h1>Goats Path Woollen Mills</h1></a>
-    
-    {% block body %}
-    {% endblock %}
+<body class="bg-mill-cream text-stone-800 antialiased">
 
-    <section id="footer">
-        |
-        <a href="/terms">Terms</a> |
-        <a href="/privacy">Privacy</a> |
-        <a href="/contact">Contact</a>
-        |
-    </section>
-    
-    <script src="{{ url_for('static', filename='terzo.js') }}"></script>
+    <!-- Navigation -->
+    <nav class="bg-mill-green text-white shadow-lg" x-data="{ open: false }">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Site name -->
+                <a href="/" class="flex items-center gap-3 group">
+                    <img src="{{ url_for('static', filename='logo.svg') }}" alt="Goats Path Woollen Mills" class="h-8 w-8 opacity-90">
+                    <span class="font-display text-lg font-bold tracking-wide group-hover:text-mill-gold transition-colors duration-200">
+                        Goats Path Woollen Mills
+                    </span>
+                </a>
+
+                <!-- Desktop navigation -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="/" class="hover:text-mill-gold transition-colors duration-200">Home</a>
+                    <a href="/about" class="hover:text-mill-gold transition-colors duration-200">Our Story</a>
+                    <a href="/contact" class="hover:text-mill-gold transition-colors duration-200">Contact</a>
+                    <a href="https://www.adverts.ie/for-sale/q_AdvoK8/" target="_blank" rel="noopener"
+                       class="bg-mill-amber hover:bg-yellow-600 text-white px-5 py-2 rounded-full font-semibold transition-colors duration-200 shadow">
+                        Shop Now &rarr;
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button @click="open = !open" class="md:hidden p-2 rounded-md hover:bg-mill-forest transition-colors" aria-label="Toggle menu">
+                    <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg x-show="open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile menu -->
+            <div x-show="open" x-transition class="md:hidden border-t border-mill-forest pb-4 pt-2 flex flex-col gap-2 text-sm font-medium" style="display:none">
+                <a href="/" class="px-2 py-2 hover:text-mill-gold transition-colors" @click="open = false">Home</a>
+                <a href="/about" class="px-2 py-2 hover:text-mill-gold transition-colors" @click="open = false">Our Story</a>
+                <a href="/contact" class="px-2 py-2 hover:text-mill-gold transition-colors" @click="open = false">Contact</a>
+                <a href="https://www.adverts.ie/for-sale/q_AdvoK8/" target="_blank" rel="noopener"
+                   class="mx-2 mt-2 bg-mill-amber hover:bg-yellow-600 text-white px-5 py-2 rounded-full font-semibold text-center transition-colors shadow">
+                    Shop Now &rarr;
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-mill-green text-green-100 mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div>
+                <h3 class="font-display text-white text-lg font-bold mb-3">Goats Path Woollen Mills</h3>
+                <p class="text-sm text-green-300 leading-relaxed">
+                    Premium Irish wools, Donegal Tweeds, and specialty yarns. Sourced with care for the discerning craftsperson. Based in Ireland.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-3 text-sm uppercase tracking-wider">Shop</h4>
+                <ul class="text-sm space-y-2 text-green-300">
+                    <li>
+                        <a href="https://www.adverts.ie/for-sale/q_AdvoK8/" target="_blank" rel="noopener"
+                           class="hover:text-mill-gold transition-colors">
+                            Current Listings on Adverts.ie &rarr;
+                        </a>
+                    </li>
+                    <li class="text-green-400 text-xs mt-1">Local pickup available &middot; Shipping at buyer's expense</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-3 text-sm uppercase tracking-wider">Information</h4>
+                <ul class="text-sm space-y-2 text-green-300">
+                    <li><a href="/about" class="hover:text-mill-gold transition-colors">Our Story</a></li>
+                    <li><a href="/contact" class="hover:text-mill-gold transition-colors">Contact Us</a></li>
+                    <li><a href="/terms" class="hover:text-mill-gold transition-colors">Terms of Use</a></li>
+                    <li><a href="/privacy" class="hover:text-mill-gold transition-colors">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-mill-forest text-center py-4 text-xs text-green-500">
+            &copy; 2025 Goats Path Woollen Mills. All rights reserved.
+        </div>
+    </footer>
+
 </body>
 </html>
