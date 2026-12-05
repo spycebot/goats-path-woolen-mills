@@ -4,13 +4,14 @@ Status date: 2026-12-05. Inventory of credentials this project uses or will use,
 
 ## Current State
 
-No application secrets are provisioned yet. `find`-based audit of the app root on 2026-12-05 found no `.env`, `*secret*`, `*.key`, or `*credentials*` files, and `app.py` defines no `SECRET_KEY` or similar config. This is expected at this stage — Sprint 5 is the first sprint that needs a real secret (the SumUp API key).
+As of Sprint 3 (2026-12-05), the app is wired for a Postgres `DATABASE_URL` but no credential has actually been provisioned on the VPS yet — that requires root, which the assistant session doing this work doesn't have. `scripts/provision_postgres.sh` (run manually, with `sudo`, by whoever has it) creates the role/database and writes the connection string to `/etc/goatspathwoollenmills.env`, generating the password itself so it's never typed or displayed. No other application secrets are provisioned yet; Sprint 5 is the next sprint that needs one (the SumUp API key).
 
 ## Inventory
 
 | Secret | Purpose | Where it will live | Rotation |
 |---|---|---|---|
-| SumUp API secret key | Server-to-server calls to create/verify checkouts | Not yet provisioned. When added: an environment variable injected via the systemd unit (`/etc/systemd/system/goatspathwoollenmills.service`, e.g. an `EnvironmentFile=` pointing at a root-only-readable file outside the git repo) — never committed, never in `static/`/`templates/`. | Rotate from the SumUp dashboard; update the env file; `sudo systemctl restart goatspathwoollenmills`. See `docs/security/incident-response.md` for the leaked-key procedure. |
+| Postgres `DATABASE_URL` (app DB role password) | App's connection to its own `goatspathwoollenmills` database on the VPS's existing Postgres 17 cluster | `/etc/goatspathwoollenmills.env` (root:root, mode 600), created by `scripts/provision_postgres.sh`. Wired into the service via `EnvironmentFile=` in `/etc/systemd/system/goatspathwoollenmills.service` (added manually, not by the script — see the script's printed next steps). | Re-run `scripts/provision_postgres.sh` to rotate the role's password (it always regenerates), then restart the service. |
+| SumUp API secret key | Server-to-server calls to create/verify checkouts | Not yet provisioned. When added: same `EnvironmentFile=` mechanism as `DATABASE_URL` above — never committed, never in `static/`/`templates/`. | Rotate from the SumUp dashboard; update the env file; `sudo systemctl restart goatspathwoollenmills`. See `docs/security/incident-response.md` for the leaked-key procedure. |
 | SumUp webhook signing secret | Verifying inbound webhook authenticity (see `docs/security/threat-model.md`) | Same mechanism as above, once the webhook endpoint exists (Sprint 5). | Same as above. |
 | Flask `SECRET_KEY` | Session signing — only needed once the app sets a session (e.g. admin login, Sprint 6) | Same env-var mechanism, once needed. | Rotate by regenerating and restarting; note this invalidates all existing sessions. |
 | Admin credentials | `templates/login.html` exists but is unwired; no auth mechanism chosen yet (Sprint 6 open question, see `docs/project-plan.md`) | TBD — depends on the auth approach chosen. | TBD. |

@@ -8,13 +8,19 @@
 from datetime import datetime, timezone
 
 from flask import Flask, render_template
+from flask_migrate import Migrate
 
 from config import get_config
+from fallback_products import FEATURED_PRODUCTS
+from models import Product, db
 
 
 def create_app(config_object=None):
     app = Flask(__name__)
     app.config.from_object(config_object or get_config())
+
+    db.init_app(app)
+    Migrate(app, db)
 
     @app.context_processor
     def inject_current_year():
@@ -22,7 +28,21 @@ def create_app(config_object=None):
 
     @app.route("/")
     def home():
-        return render_template("index.html")
+        try:
+            products = Product.query.filter_by(is_featured=True).order_by(
+                Product.sort_order, Product.id
+            ).all()
+            if not products:
+                products = FEATURED_PRODUCTS
+        except Exception:
+            # Database not provisioned yet, or briefly unreachable — never
+            # let the homepage 500 over it. See docs/project-plan.md Sprint 3.
+            app.logger.warning(
+                "Featured products query failed; serving static fallback",
+                exc_info=True,
+            )
+            products = FEATURED_PRODUCTS
+        return render_template("index.html", products=products)
 
     @app.route("/about")
     def about():
