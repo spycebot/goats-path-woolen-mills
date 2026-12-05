@@ -5,6 +5,8 @@
 # developed by Terzo Technical
 # (c) 2025 Shannon Douglas Ware
 
+from datetime import datetime, timezone
+
 from flask import Flask, render_template
 
 from config import get_config
@@ -13,6 +15,10 @@ from config import get_config
 def create_app(config_object=None):
     app = Flask(__name__)
     app.config.from_object(config_object or get_config())
+
+    @app.context_processor
+    def inject_current_year():
+        return {"current_year": datetime.now(timezone.utc).year}
 
     @app.route("/")
     def home():
