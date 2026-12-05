@@ -26,23 +26,36 @@ def create_app(config_object=None):
     def inject_current_year():
         return {"current_year": datetime.now(timezone.utc).year}
 
-    @app.route("/")
-    def home():
+    def load_products(query_fn):
         try:
-            products = Product.query.filter_by(is_featured=True).order_by(
-                Product.sort_order, Product.id
-            ).all()
+            products = query_fn()
             if not products:
                 products = FEATURED_PRODUCTS
         except Exception:
             # Database not provisioned yet, or briefly unreachable — never
-            # let the homepage 500 over it. See docs/project-plan.md Sprint 3.
+            # let a product listing 500 over it. See docs/project-plan.md Sprint 3.
             app.logger.warning(
-                "Featured products query failed; serving static fallback",
-                exc_info=True,
+                "Product query failed; serving static fallback", exc_info=True
             )
             products = FEATURED_PRODUCTS
+        return products
+
+    @app.route("/")
+    def home():
+        products = load_products(
+            lambda: Product.query.filter_by(is_featured=True)
+            .order_by(Product.sort_order, Product.id)
+            .all()
+        )
         return render_template("index.html", products=products)
+
+    @app.route("/gallery")
+    def gallery():
+        products = load_products(
+            lambda: Product.query.order_by(Product.sort_order, Product.id).all()
+        )
+        categories = sorted({product.category for product in products})
+        return render_template("gallery.html", products=products, categories=categories)
 
     @app.route("/about")
     def about():

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% from "_macros.html" import product_card %}
+
+{% block title %}Product Gallery — Goats Path Woollen Mills{% endblock %}
+
+{% block body %}
+
+<!-- Page header -->
+<section class="bg-mill-green text-white py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-mill-gold font-semibold text-sm uppercase tracking-widest mb-2">Browse Our Stock</p>
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-4">Product Gallery</h1>
+        <p class="text-green-200 text-lg max-w-2xl">
+            Every current lot of wool and yarn we have on offer, in one place. Spotted something you like? Enquire and we'll help you get it.
+        </p>
+    </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-16" x-data="{ selected: 'All' }">
+
+    {% if categories %}
+    <div class="flex flex-wrap gap-3 justify-center mb-12">
+        <button type="button" @click="selected = 'All'"
+                :class="selected === 'All' ? 'bg-mill-amber text-white' : 'bg-white text-stone-600 hover:bg-mill-cream'"
+                class="px-5 py-2 rounded-full font-semibold text-sm shadow-sm transition-colors duration-200">
+            All
+        </button>
+        {% for category in categories %}
+        <button type="button" @click="selected = '{{ category }}'"
+                :class="selected === '{{ category }}' ? 'bg-mill-amber text-white' : 'bg-white text-stone-600 hover:bg-mill-cream'"
+                class="px-5 py-2 rounded-full font-semibold text-sm shadow-sm transition-colors duration-200">
+            {{ category }}
+        </button>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if products %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for product in products %}
+        {{ product_card(product, show_cta=True, filterable=True) }}
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-stone-500">No products are listed right now — please check back soon, or get in touch.</p>
+    {% endif %}
+
+</section>
+
+<!-- CTA Banner -->
+<section class="bg-gradient-to-r from-mill-green to-mill-forest text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
+        <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Don't See What You're Looking For?</h2>
+        <p class="text-green-200 text-lg max-w-xl mx-auto mb-8">
+            Our stock rotates often. Get in touch and we'll let you know when something matching your project becomes available.
+        </p>
+        <a href="/contact"
+           class="bg-mill-amber hover:bg-yellow-600 text-white font-bold px-8 py-4 rounded-full shadow-lg transition-colors duration-200 text-lg inline-block">
+            Get in Touch
+        </a>
+    </div>
+</section>
+
+{% endblock %}
