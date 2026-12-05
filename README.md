@@ -4,3 +4,19 @@ Website selling keins and cakes of highest quality Donegal Tweed and Irish wools
 ## Advertiser for knit-ready wools.
 
 We have the wools.
+
+## Project Road Map
+
+E-commerce integration with SumUp's API is underway so the site can take payments directly, instead of only via email enquiry or third-party listings. Full context lives in `docs/project-plan.md`; security status lives in `docs/security/`. This table is the status-at-a-glance summary — update it at the end of each sprint.
+
+| # | Sprint | Status |
+|---|--------|--------|
+| 0 | Security Baseline and Documentation | In progress |
+| 1 | Platform Groundwork and Initial Test Suite | Not started |
+| 2 | Review and evaluation of present public-facing UI | Not started |
+| 3 | Database and wiring to front-end | Not started |
+| 4 | Product Gallery | Not started |
+| 5 | Purchase transaction pages (order confirmation, payment execution, transaction confirmation) | Not started |
+| 6 | Admin Page (site-wide overview and controls) | Not started |
+| 7 | Additional content pages | Not started |
+| 8 | Finalisation of legal pages (Terms, Privacy, Contact, Governing Law) | Not started |

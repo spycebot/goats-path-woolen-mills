@@ -1,0 +1,47 @@
+# Project Plan — GoatsPathWoollenMills.com E-commerce Integration
+
+Status date: 2026-12-05
+Source of truth for scope: `CLAUDE.md` (repo root). This document expands that summary for day-to-day development reference. If the two ever disagree, `CLAUDE.md` wins and this file should be corrected.
+
+## Summary
+
+Goats Path Woollen Mills currently sells packaged wool and woollen garments via an email enquiry process (see `templates/contact.html`) and a third-party listings site (Adverts.ie). This project adds direct, card-present-quality online payment on `https://goatspathwoollenmills.com` itself, using SumUp's hosted checkout, so the business has its own transaction record instead of relying solely on a broker's listing page.
+
+## Problem Statement
+
+1. Many payment brokers are either fraudulent or under-secured; the business wants a provider with a trusted public API and hosted checkout (SumUp), so card data never touches our own server.
+2. Friction at the moment of payment causes abandoned sessions — the proposed flow (reviewed order → SumUp-hosted pay → status) is deliberately short and account-free.
+3. Transactions need a "paper trail" sufficient for legal, accounting, and provenance purposes — order IDs, verified payment status, and timestamps must be recorded server-side, not inferred from the client.
+
+## Proposed Solution
+
+Integrate the existing Flask site with the SumUp Checkout API:
+- No cart, no customer accounts. An order starts as an existing enquiry (email); once stock, price, and pickup/shipping are agreed, the customer is sent a private order link.
+- That link shows a **Review order** page (our page), hands off to **SumUp's hosted checkout** (their page, illustrative/no PCI scope for us), and returns to an **Order status** page (our page) that is only ever marked "Paid" after our server verifies the payment with SumUp — via the redirect return *and* a webhook — never from the client alone.
+- Pending/failed/expired states reuse the single status page rather than adding more screens.
+
+Reference wireframes: `docs/reference/FIGMA.md` and the accompanying `customer-screen*.svg` / `handoff-notes*.svg` / `step-label*.svg` exports. See `docs/design-guidelines.md` for the extracted content and visual rules.
+
+## Sprint Roadmap
+
+Agreed as written in `CLAUDE.md` on 2026-12-05 (see `docs/design-decisions.md` for the confirmation record). Each sprint ends with an update to `docs/security/` per the Security Profile requirement in `CLAUDE.md`.
+
+| # | Sprint | Status | Notes |
+|---|--------|--------|-------|
+| 0 | Security Baseline and Documentation | In progress | This pass: roadmap confirmed, `docs/` scaffold created, initial security baseline audited against the live VPS, `tests/` scaffold added. |
+| 1 | Platform Groundwork and Initial Test Suite | Not started | Expand `tests/` beyond the Sprint 0 smoke tests; establish app structure (blueprints/config) needed before DB and payment work land. |
+| 2 | Review and evaluation of present public-facing UI | Not started | Audit `templates/`, `static/`; reconcile with `docs/design-guidelines.md`. |
+| 3 | Database and wiring to front-end | Not started | Needs a decision on storage engine — see Open Questions. |
+| 4 | Product Gallery | Not started | Depends on Sprint 3 data model. |
+| 5 | Purchase transaction pages (Order confirmation, Payment execution, Transaction confirmation) | Not started | Implements the 3-screen flow in `docs/reference/`. Requires SumUp API credentials (see `docs/security/secrets.md`). |
+| 6 | Admin Page (site-wide overview and controls) | Not started | Needs an authentication decision — see Open Questions. |
+| 7 | Additional content pages | Not started | |
+| 8 | Finalisation of legal pages (Terms, Privacy, Contact, Governing Law) | Not started | Current `templates/terms.html` still references third-party-platform-only sales; must be rewritten once direct checkout ships. |
+
+## Open Questions / Gaps Carried Forward
+
+- **Test requirements source**: `CLAUDE.md` links test requirements to `https://test-requirements`, which is not a resolvable URL. Needs a real link or an inline spec before Sprint 1 can treat it as authoritative.
+- **Database engine**: not yet chosen (Sprint 3 blocker).
+- **Admin authentication**: not yet chosen (Sprint 6 blocker). `templates/login.html` exists but is not wired to any route in `app.py`.
+- **SumUp account/API credentials**: not yet provisioned in this environment; see `docs/security/secrets.md` for where they must live once issued.
+- **UFW/service-user hardening gaps** found during the Sprint 0 security audit are tracked in `docs/security/server-hardening.md` rather than fixed in this pass, since they're production-infrastructure changes on a VPS shared with other live sites and need explicit sign-off.
