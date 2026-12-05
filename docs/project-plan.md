@@ -28,8 +28,8 @@ Agreed as written in `CLAUDE.md` on 2026-12-05 (see `docs/design-decisions.md` f
 
 | # | Sprint | Status | Notes |
 |---|--------|--------|-------|
-| 0 | Security Baseline and Documentation | In progress | This pass: roadmap confirmed, `docs/` scaffold created, initial security baseline audited against the live VPS, `tests/` scaffold added. |
-| 1 | Platform Groundwork and Initial Test Suite | Not started | Expand `tests/` beyond the Sprint 0 smoke tests; establish app structure (blueprints/config) needed before DB and payment work land. |
+| 0 | Security Baseline and Documentation | Done | Roadmap confirmed, `docs/` scaffold created, initial security baseline audited against the live VPS, `tests/` scaffold added. |
+| 1 | Platform Groundwork and Initial Test Suite | In progress | `app.py` moved to an app-factory pattern (`create_app()`), with `config.py` adding environment-based config (`development`/`testing`/`production`, selected via `FLASK_ENV`). `tests/` expanded with `conftest.py` fixtures and `test_config.py`; CI added (`.github/workflows/tests.yml`) running `pytest` on every push/PR to `main`. |
 | 2 | Review and evaluation of present public-facing UI | Not started | Audit `templates/`, `static/`; reconcile with `docs/design-guidelines.md`. |
 | 3 | Database and wiring to front-end | Not started | Needs a decision on storage engine — see Open Questions. |
 | 4 | Product Gallery | Not started | Depends on Sprint 3 data model. |

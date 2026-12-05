@@ -11,8 +11,8 @@ E-commerce integration with SumUp's API is underway so the site can take payment
 
 | # | Sprint | Status |
 |---|--------|--------|
-| 0 | Security Baseline and Documentation | In progress |
-| 1 | Platform Groundwork and Initial Test Suite | Not started |
+| 0 | Security Baseline and Documentation | Done |
+| 1 | Platform Groundwork and Initial Test Suite | In progress |
 | 2 | Review and evaluation of present public-facing UI | Not started |
 | 3 | Database and wiring to front-end | Not started |
 | 4 | Product Gallery | Not started |
