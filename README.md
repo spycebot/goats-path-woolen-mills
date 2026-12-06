@@ -16,7 +16,7 @@ E-commerce integration with SumUp's API is underway so the site can take payment
 | 2 | Review and evaluation of present public-facing UI | Done |
 | 3 | Database and wiring to front-end | App-side done; Postgres provisioning pending (needs root — see `docs/security/secrets.md`) |
 | 4 | Product Gallery | Done |
-| 5 | Purchase transaction pages (order confirmation, payment execution, transaction confirmation) | Not started |
+| 5 | Purchase transaction pages (order confirmation, payment execution, transaction confirmation) | App-side done; SumUp credentials pending (needs a merchant account only the business owner can create — see `docs/security/secrets.md`) |
 | 6 | Admin Page (site-wide overview and controls) | Not started |
 | 7 | Additional content pages | Not started |
 | 8 | Finalisation of legal pages (Terms, Privacy, Contact, Governing Law) | Not started |

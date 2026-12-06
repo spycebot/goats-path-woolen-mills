@@ -9,6 +9,12 @@ class Config:
     # Each subclass below sets its own SQLALCHEMY_DATABASE_URI — Flask-SQLAlchemy
     # requires a valid value at init_app() time, so there's no safe shared default.
 
+    # No safe default for either of these — payment just can't happen without
+    # them. app.py's pay_order() checks for their absence and degrades to an
+    # error message rather than crashing; see docs/security/secrets.md.
+    SUMUP_API_KEY = os.environ.get("SUMUP_API_KEY")
+    SUMUP_MERCHANT_CODE = os.environ.get("SUMUP_MERCHANT_CODE")
+
 
 class DevelopmentConfig(Config):
     DEBUG = True
@@ -20,6 +26,10 @@ class TestingConfig(Config):
     TESTING = True
     SECRET_KEY = "testing-secret-key"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    # Fake but present, so tests exercise the real code path (mocking
+    # sumup_client itself) instead of the "not configured" branch.
+    SUMUP_API_KEY = "testing-sumup-api-key"
+    SUMUP_MERCHANT_CODE = "TESTMERCHANT"
 
 
 class ProductionConfig(Config):

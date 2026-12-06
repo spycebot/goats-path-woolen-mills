@@ -8,9 +8,9 @@ Email **photius@shannonware.com** (site contact, per `templates/contact.html`) w
 
 > Open item: this project has no dedicated `security@` alias or PGP key yet. Add one here once/if the operator sets one up; until then the general contact address is the only reporting path.
 
-## Leaked Key (SumUp API key, webhook secret, or any future credential)
+## Leaked Key (SumUp API key, Postgres credential, or any future secret)
 
-1. Rotate the credential immediately at the source (SumUp dashboard once integration exists — see `docs/security/secrets.md`), invalidating the old one.
+1. Rotate the credential immediately at the source (the SumUp dashboard for the API key; `scripts/provision_postgres.sh` re-run for the DB password — see `docs/security/secrets.md`), invalidating the old one.
 2. Update the running app's environment with the new value and restart `goatspathwoollenmills.service` (`sudo systemctl restart goatspathwoollenmills`).
 3. Check SumUp's dashboard/API logs (once available) for any transactions made with the leaked key during the exposure window.
 4. If the leak was via a commit to this repo, do not rely on history rewrite alone — treat the credential as permanently compromised and rotate it; a force-push does not retroactively protect anything already cached/forked/cloned.
@@ -22,7 +22,7 @@ Examples: spam through a future contact form, checkout/webhook abuse (forged "pa
 
 1. Identify the pattern (source IPs, request path, timing) from nginx/gunicorn logs.
 2. If it's a single abusive source, block at Cloudflare (preferred, since Cloudflare already fronts the site) rather than only at the VPS firewall.
-3. If it's webhook/payment forgery, treat it as a security incident, not just abuse: verify no order was incorrectly marked paid, and check SumUp's own transaction log against our order records.
+3. If it's webhook/payment forgery, treat it as a security incident, not just abuse: verify no order was incorrectly marked paid. This should be structurally hard — `app.py`'s webhook and status routes only ever set `Order.status` from a fresh server-to-server `GET /v0.1/checkouts/{id}` call, never from the webhook body or a redirect alone (see `docs/security/threat-model.md`) — but still cross-check SumUp's own transaction log against our `orders` table to be sure.
 4. For sustained/automated abuse, consider Cloudflare rate limiting or a WAF rule rather than ad hoc UFW edits (see the UFW gap noted in `docs/security/server-hardening.md`).
 
 ## Outage

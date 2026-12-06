@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Review Your Order — Goats Path Woollen Mills{% endblock %}
+
+{% block head %}
+<meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block body %}
+
+<section class="bg-mill-green text-white py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-mill-gold font-semibold text-sm uppercase tracking-widest mb-2">Your Order</p>
+        <h1 class="font-display text-4xl md:text-5xl font-bold">Review Your Order</h1>
+    </div>
+</section>
+
+<section class="max-w-2xl mx-auto px-4 sm:px-6 py-16">
+
+    {% if error %}
+    <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-8 text-sm">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="bg-white rounded-2xl shadow-md p-8">
+        <h2 class="font-display text-2xl font-bold text-mill-green mb-1">{{ order.description }}</h2>
+        <p class="text-stone-500 text-sm mb-6">Prepared for {{ order.customer_name }}</p>
+
+        <div class="flex items-baseline justify-between border-t border-stone-100 pt-6">
+            <span class="text-stone-500">Total due</span>
+            <span class="font-display text-3xl font-bold text-mill-green">{{ "%.2f"|format(order.amount) }} {{ order.currency }}</span>
+        </div>
+
+        <form method="post" action="{{ url_for('pay_order', token=order.token) }}" class="mt-8">
+            <button type="submit"
+                    class="block w-full text-center bg-mill-amber hover:bg-yellow-600 text-white font-bold px-6 py-4 rounded-full shadow-lg transition-colors duration-200 text-lg">
+                Pay with SumUp &rarr;
+            </button>
+        </form>
+        <p class="text-stone-400 text-xs text-center mt-4">
+            You'll be taken to SumUp's secure payment page to complete your card payment. We never see or store your card details.
+        </p>
+    </div>
+
+    <p class="text-center text-stone-500 text-sm mt-8">
+        Something not right? <a href="/contact" class="text-mill-forest font-semibold hover:text-mill-amber transition-colors">Contact us</a> before paying.
+    </p>
+
+</section>
+
+{% endblock %}

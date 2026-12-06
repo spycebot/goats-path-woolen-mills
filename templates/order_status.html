@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Status — Goats Path Woollen Mills{% endblock %}
+
+{% block head %}
+<meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block body %}
+
+<section class="bg-mill-green text-white py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-mill-gold font-semibold text-sm uppercase tracking-widest mb-2">Your Order</p>
+        <h1 class="font-display text-4xl md:text-5xl font-bold">Order Status</h1>
+    </div>
+</section>
+
+<section class="max-w-2xl mx-auto px-4 sm:px-6 py-16">
+    <div class="bg-white rounded-2xl shadow-md p-8 text-center">
+
+        {% if order.status == 'PAID' %}
+        <p class="text-mill-forest font-semibold text-sm uppercase tracking-widest mb-2">Payment Confirmed</p>
+        <h2 class="font-display text-2xl font-bold text-mill-green mb-4">Thank You, {{ order.customer_name }}!</h2>
+        <p class="text-stone-600 leading-relaxed mb-6">
+            We've received your payment of <strong>{{ "%.2f"|format(order.amount) }} {{ order.currency }}</strong> for
+            "{{ order.description }}". We'll be in touch shortly to arrange pickup or shipping.
+        </p>
+
+        {% elif order.status == 'FAILED' %}
+        <p class="text-red-600 font-semibold text-sm uppercase tracking-widest mb-2">Payment Failed</p>
+        <h2 class="font-display text-2xl font-bold text-mill-green mb-4">Something Went Wrong</h2>
+        <p class="text-stone-600 leading-relaxed mb-6">
+            Your last payment attempt for "{{ order.description }}" didn't go through. No charge was made. You can try again below.
+        </p>
+        <form method="post" action="{{ url_for('pay_order', token=order.token) }}">
+            <button type="submit"
+                    class="inline-block bg-mill-amber hover:bg-yellow-600 text-white font-bold px-7 py-3 rounded-full shadow transition-colors duration-200">
+                Try Payment Again &rarr;
+            </button>
+        </form>
+
+        {% elif order.status == 'EXPIRED' %}
+        <p class="text-stone-500 font-semibold text-sm uppercase tracking-widest mb-2">Session Expired</p>
+        <h2 class="font-display text-2xl font-bold text-mill-green mb-4">Your Payment Session Expired</h2>
+        <p class="text-stone-600 leading-relaxed mb-6">
+            The payment window for "{{ order.description }}" timed out before it was completed. No charge was made. Start a new payment session below.
+        </p>
+        <form method="post" action="{{ url_for('pay_order', token=order.token) }}">
+            <button type="submit"
+                    class="inline-block bg-mill-amber hover:bg-yellow-600 text-white font-bold px-7 py-3 rounded-full shadow transition-colors duration-200">
+                Start a New Payment &rarr;
+            </button>
+        </form>
+
+        {% else %}
+        <p class="text-mill-amber font-semibold text-sm uppercase tracking-widest mb-2">Awaiting Confirmation</p>
+        <h2 class="font-display text-2xl font-bold text-mill-green mb-4">Confirming Your Payment&hellip;</h2>
+        <p class="text-stone-600 leading-relaxed mb-6">
+            We're waiting on confirmation from SumUp for "{{ order.description }}". This is usually quick — refresh this page in a moment.
+        </p>
+        <a href="{{ url_for('order_status', token=order.token) }}"
+           class="inline-block bg-mill-amber hover:bg-yellow-600 text-white font-bold px-7 py-3 rounded-full shadow transition-colors duration-200">
+            Refresh Status
+        </a>
+        {% endif %}
+
+    </div>
+
+    <p class="text-center text-stone-500 text-sm mt-8">
+        Questions about this order? <a href="/contact" class="text-mill-forest font-semibold hover:text-mill-amber transition-colors">Contact us</a>.
+    </p>
+</section>
+
+{% endblock %}
